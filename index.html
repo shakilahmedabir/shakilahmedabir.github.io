@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Hind+Siliguri:wght@400;600;700&family=Cairo:wght@400;700&family=Playfair+Display:wght@700&family=Bangers&family=Orbitron:wght@600&family=Mochiy+Pop+One&family=Patrick+Hand&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202611121527">
+<link rel="stylesheet" href="css/style.css?v=202611271918">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -53,6 +53,7 @@
         <a class="btn primary" href="#services" data-tab="book" data-i18n="cta_book"></a>
         <a class="btn" href="#services" data-tab="hire" data-i18n="cta_hire"></a>
         <a class="btn" href="#services" data-tab="learn" data-i18n="cta_learn"></a>
+        <a class="btn" href="assets/Shakil_Ahmed_Profile.pdf" download="Shakil_Ahmed_Profile.pdf" data-i18n="cta_pdf"></a>
       </div>
       <div class="cpills" id="cpills"></div>
     </div>
@@ -187,15 +188,29 @@
     <button class="btn ghost" id="qClose" data-i18n="g_close"></button>
   </div>
 </div>
+<!-- WORK ACCESS REQUEST: full files are private; the owner approves each request manually -->
+<div id="access" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="card qbox">
+    <h3 data-i18n="req_t"></h3><p class="muted small" data-i18n="req_note"></p><p><b id="accWork"></b></p>
+    <form id="f-access" class="form" data-kind="Work access request">
+      <input type="hidden" name="work" id="accWorkIn">
+      <div class="row"><input name="name" required data-i18n-ph="f_name"><input name="email" type="email" required data-i18n-ph="f_email"></div>
+      <textarea name="message" rows="3" required data-i18n-ph="g_purpose"></textarea>
+      <button class="btn primary" data-i18n="f_send"></button><p class="status"></p>
+    </form>
+    <button class="btn ghost" data-close="access" data-i18n="g_close"></button>
+  </div>
+</div>
+<div id="lightbox" class="modal hidden" role="dialog" aria-modal="true"><div class="lbox"><img alt="" draggable="false"><button class="btn ghost" data-close="lightbox">✕</button></div></div>
 <div id="toast"></div>
 
-<script src="js/data.js?v=202611121527"></script>
-<script src="js/i18n.js?v=202611121527"></script>
-<script src="js/themes.js?v=202611121527"></script>
-<script src="js/projects.js?v=202611121527"></script>
-<script src="js/links.js?v=202611121527"></script>
-<script src="js/app.js?v=202611121527"></script>
-<script src="js/chatbot.js?v=202611121527"></script>
-<script src="js/guard.js?v=202611121527"></script>
+<script src="js/data.js?v=202611271918"></script>
+<script src="js/i18n.js?v=202611271918"></script>
+<script src="js/themes.js?v=202611271918"></script>
+<script src="js/projects.js?v=202611271918"></script>
+<script src="js/links.js?v=202611271918"></script>
+<script src="js/app.js?v=202611271918"></script>
+<script src="js/chatbot.js?v=202611271918"></script>
+<script src="js/guard.js?v=202611271918"></script>
 </body>
 </html>

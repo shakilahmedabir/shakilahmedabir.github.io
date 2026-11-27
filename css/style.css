@@ -116,6 +116,10 @@ button.chip{cursor:pointer}
 /* work */
 .work .card{display:flex;flex-direction:column;gap:6px}
 .work .ic{font-size:2rem}.work img{width:100%;border-radius:10px;aspect-ratio:16/10;object-fit:cover}
+.work img{cursor:zoom-in}
+.work .reqbtn{align-self:flex-start;margin-top:6px;font-size:.82rem;padding:6px 12px}
+.lbox{position:relative;max-width:min(92vw,900px);max-height:92vh;display:flex;flex-direction:column;gap:8px;align-items:center}
+.lbox img{max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .work .meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.8rem;margin-top:auto}
 .certs{margin:0;padding-inline-start:1.2em}.certs li{margin:4px 0}
 .edu{margin-bottom:12px}

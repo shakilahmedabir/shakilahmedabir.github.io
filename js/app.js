@@ -69,7 +69,7 @@ function renderExp(){
 function renderWork(){
   const cats=['all',...Object.keys(CATS)];
   $('#workTabs').innerHTML=cats.map(c=>`<button data-w="${c}" class="${S.workTab===c?'on':''}">${esc(c==='all'?ui('all'):t(CATS[c]))}</button>`).join('');
-  $('#workList').innerHTML=allProjects().filter(p=>S.workTab==='all'||p.cat===S.workTab).map(p=>`<div class="card reveal">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" draggable="false">`:`<div class="ic">${p.icon||'📁'}</div>`}<b>${esc(t(p.t))}</b><span class="muted small">${esc(t(p.d))}</span><div class="meta"><span>${esc(t(CATS[p.cat]||{en:p.cat}))} · ${esc(p.date||'')}</span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(ui('open'))} ↗</a>`:''}</div></div>`).join('');
+  $('#workList').innerHTML=allProjects().filter(p=>S.workTab==='all'||p.cat===S.workTab).map(p=>`<div class="card reveal">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" draggable="false">`:`<div class="ic">${p.icon||'📁'}</div>`}<b>${esc(t(p.t))}</b><span class="muted small">${esc(t(p.d))}</span><div class="meta"><span>${esc(t(CATS[p.cat]||{en:p.cat}))} · ${esc(p.date||'')}</span>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(ui('open'))} ↗</a>`:''}</div><button type="button" class="btn small reqbtn" data-access="${esc(p.t.en)}">🔐 ${esc(ui('req_btn'))}</button></div>`).join('');
 }
 function renderEdu(){
   $('#eduList').innerHTML=EDUCATION.map(e=>`<div class="card edu reveal"><b>🎓 ${esc(t(e.t))}</b><div class="muted small">${esc(e.s)}</div></div>`).join('');
@@ -204,6 +204,8 @@ function exportProjects(){
 /* ---------- events ---------- */
 function bind(){
   document.addEventListener('click',e=>{
+    const ac=e.target.closest('[data-access]');if(ac){$('#accWork').textContent=ac.dataset.access;$('#accWorkIn').value=ac.dataset.access;$('#access').classList.remove('hidden')}
+    const im=e.target.closest('.work img');if(im){$('#lightbox img').src=im.src;$('#lightbox').classList.remove('hidden')}
     const g=e.target.closest('[data-g]');if(g){S.skillTab=g.dataset.g;renderSkills();observe()}
     const w=e.target.closest('[data-w]');if(w&&w.tagName==='BUTTON'){S.workTab=w.dataset.w;renderWork();observe()}
     const sk=e.target.closest('.skill');if(sk)sk.classList.toggle('open');
@@ -230,6 +232,7 @@ function bind(){
   $('#toolSearch').oninput=renderLinks;
   ['book','hire','learn'].forEach(k=>$('#f-'+k).addEventListener('submit',e=>{e.preventDefault();
     const extra=k==='book'?(()=>{const p=SERVICES.packages.find(x=>x.id===S.pkg);return{package:`${t(p.n)} — ${p.per?'per month':p.min+' min'} — ${p.price?('BDT '+p.price):'Free'}`}})():{};sendForm(e.target,extra)}));
+  $('#f-access').addEventListener('submit',e=>{e.preventDefault();sendForm(e.target)});
   $('#pinBtn').onclick=async()=>{const h=await sha($('#pinIn').value);if(h&&h===CONFIG.adminPinHash){$('#adminLock').classList.add('hidden');$('#adminForm').classList.remove('hidden');toast('🔓')}else toast('🔒 ✖')};
   $('#adminForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
     const p={cat:d.cat,icon:d.icon||'📁',date:new Date().toISOString().slice(0,7),link:d.link,img:d.img,t:{en:d.t,bn:d.tbn||d.t},d:{en:d.d,bn:d.dbn||d.d}};
