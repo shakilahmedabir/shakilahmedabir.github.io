@@ -16,6 +16,9 @@ window.CATS = {
 };
 
 window.PROJECTS = [
+  { cat:"web", icon:"🎓", date:"2026-12", link:"work/varsity-compass/index.html",
+    t:{en:"Varsity Compass — Bangladesh private university guide",bn:"ভার্সিটি কম্পাস — বাংলাদেশের প্রাইভেট ইউনিভার্সিটি গাইড",ar:"بوصلة الجامعات — دليل الجامعات الخاصة في بنغلاديش",de:"Varsity Compass — Wegweiser zu privaten Universitäten in Bangladesch"},
+    d:{en:"Interactive dashboard for 18 universities: filters, fee breakdown, comparison, cost calculator, recommendations and maps.",bn:"১৮টি ইউনিভার্সিটির ইন্টারঅ্যাক্টিভ ড্যাশবোর্ড: ফিল্টার, আলাদা ফি, তুলনা, খরচ ক্যালকুলেটর, সুপারিশ ও ম্যাপ।",ar:"لوحة تفاعلية لـ18 جامعة: تصفية وتفاصيل الرسوم ومقارنة وحاسبة تكاليف وتوصيات وخرائط.",de:"Interaktives Dashboard für 18 Universitäten: Filter, Gebührenaufschlüsselung, Vergleich, Kostenrechner, Empfehlungen und Karten."} },
   { cat:"marketing", icon:"📈", date:"2026-11", link:"",
     t:{en:"GFSC Digital Marketing Plan 2027",bn:"জিএফএসসি ডিজিটাল মার্কেটিং প্ল্যান ২০২৭",ar:"خطة التسويق الرقمي 2027",de:"Digitaler Marketingplan 2027"},
     d:{en:"Year-long plan: proposal, Excel calendar & budget, KPI, Bangla + English decks for the governing body.",bn:"বার্ষিক পরিকল্পনা: প্রস্তাবনা, এক্সেল ক্যালেন্ডার ও বাজেট, KPI, বাংলা-ইংরেজি প্রেজেন্টেশন।",ar:"خطة سنوية: مقترح، تقويم وميزانية، مؤشرات أداء، عروض بلغتين.",de:"Jahresplan: Konzept, Excel-Kalender & Budget, KPIs, Präsentationen auf Bangla & Englisch."} },

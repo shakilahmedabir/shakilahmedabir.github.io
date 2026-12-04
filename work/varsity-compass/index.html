@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ভার্সিটি কম্পাস — বাংলাদেশের প্রাইভেট ইউনিভার্সিটি গাইড</title>
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#101a33;--mute:#5d6783;--line:#e2e7f2;--brand:#0b6e4f;--brand2:#12a574;--accent:#e8483f;--gold:#f5b301;--soft:#e8f6f0}
+[data-theme=dark]{--bg:#0d1220;--card:#161d30;--ink:#eef1fa;--mute:#a3acc6;--line:#29324b;--soft:#12342c;--brand:#23b583;--brand2:#3fd29d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Kalpurush,'Nirmala UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+.wrap{max-width:1200px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:700;margin-right:auto}.logo b{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+.tab,.btn{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;cursor:pointer}
+.tab.on,.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.on{background:var(--soft);border-color:var(--brand2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(125deg,#05392b,#0b6e4f 55%,#12a574);color:#fff;padding:64px 0 52px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--accent);right:-120px;top:-110px;opacity:.85}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5.5vw,58px);line-height:1.25;max-width:760px}
+.hero p{max-width:640px;opacity:.92;margin:12px 0 24px;font-size:19px}
+.hero .btn{background:#fff;color:#05392b;border:0;margin:0 8px 8px 0;padding:10px 22px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:28px}.stats b{display:block;font-size:32px}
+section.page{display:none;padding:28px 0 50px}section.page.on{display:block}
+h2{font-size:28px;margin-bottom:6px}.sub{color:var(--mute);margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+label{display:block;font-size:15px;color:var(--mute)}
+select,input[type=text],input[type=number],input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.uni{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.uni:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,60,45,.15)}
+.uni .top{padding:14px 16px;color:#fff;display:flex;gap:12px;align-items:center}
+.mono{background:#fff;color:#101a33;border-radius:12px;min-width:60px;padding:8px 6px;text-align:center;font-weight:700;font-size:14px}
+.uni .top h3{font-size:18px;line-height:1.35}
+.uni .body{padding:14px 16px;flex:1}
+.fee{font-size:26px;font-weight:700;color:var(--brand)}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:0 9px;margin:2px}
+.chip.ok{background:var(--soft);border-color:var(--brand2)}.chip.warn{border-color:var(--gold)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 16px}
+.actions .btn{font-size:15px;padding:4px 12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:400}
+.best{background:var(--soft);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.two .panel label{margin-top:10px}
+.result{display:flex;gap:14px;margin-bottom:12px}
+.logoimg{width:60px;height:52px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:5px;color:#101a33;font-weight:700;font-size:13px;flex:none}.logoimg img{max-width:100%;max-height:100%}
+iframe{width:100%;height:280px;border:1px solid var(--line);border-radius:12px}h4{margin:18px 0 6px;font-size:19px}
+.rank{font-size:30px;font-weight:700;color:var(--accent);min-width:44px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:var(--brand2)}
+.total{font-size:40px;font-weight:700;color:var(--brand)}
+dialog{margin:auto;border:0;border-radius:18px;padding:22px;width:min(720px,94vw);background:var(--card);color:var(--ink);max-height:88vh}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+a{color:var(--brand2)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:15px}
+@media print{nav,.hero,.filters,.actions{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<nav><div class="wrap">
+<span class="logo">ভার্সিটি<b>কম্পাস</b></span>
+<button class="tab on" data-t="explore">ইউনিভার্সিটি</button>
+<button class="tab" data-t="advisor">আমার জন্য সেরা</button>
+<button class="tab" data-t="compare">তুলনা (<span id="cmpN">0</span>)</button>
+<button class="tab" data-t="calc">খরচ ক্যালকুলেটর</button>
+<button class="btn" id="lang" lang="en">English</button>
+<button class="btn" id="theme" aria-label="ডার্ক মোড">🌓</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>সঠিক ইউনিভার্সিটি বেছে নিন, আন্দাজে নয়, হিসাব করে</h1>
+<p>খরচ, বিষয়, লোকেশন আর ওয়েভার এক জায়গায়। আপনার বাজেট দিন, আমরা সাজিয়ে দেখাবো কোনটি আপনার জন্য মানানসই।</p>
+<button class="btn" data-go="advisor">আমার জন্য সেরা খুঁজুন →</button>
+<button class="btn" data-go="explore">সব ইউনিভার্সিটি দেখুন</button>
+<div class="stats"><div><b id="sU"></b>ইউনিভার্সিটি</div><div><b id="sS"></b>বিষয়</div><div><b id="sC"></b>শহর</div><div><b>ডিসে ২০২৬</b>তথ্য সংগ্রহ</div></div>
+</div></header>
+
+<main class="wrap" id="main">
+<section class="page on" id="explore">
+<h2>ইউনিভার্সিটি খুঁজুন</h2>
+<p class="sub">ফি = সম্পূর্ণ ৪ বছরের আনুমানিক খরচ (ওয়েভার ছাড়া)। ভর্তির আগে অফিসিয়াল সাইটে মিলিয়ে নিন।</p>
+<div class="panel filters">
+<label>সার্চ<input type="search" id="q" placeholder="নাম, এলাকা বা সাবজেক্ট (ইংরেজিতে)"></label>
+<label>বিষয় / ডিগ্রি<select id="fs"></select></label>
+<label>শহর<select id="fc"></select></label>
+<label>তথ্যের উৎস<select id="fv"><option value="">সব</option><option value="o">শুধু অফিসিয়াল ফি</option></select></label>
+<label>সাজান<select id="so"><option value="score">আমাদের স্কোর</option><option value="low">কম খরচ আগে</option><option value="high">বেশি খরচ আগে</option><option value="name">নাম</option></select></label>
+<label>সর্বোচ্চ বাজেট: <b id="fbv"></b><input type="range" id="fb" min="400000" max="1400000" step="50000" value="1400000"></label>
+<label>শর্টলিস্ট<select id="ff"><option value="">সব</option><option value="1">শুধু ❤ চিহ্নিত</option></select></label>
+</div>
+<p class="sub" id="count"></p>
+<div class="grid" id="cards"></div>
+</section>
+
+<section class="page" id="advisor">
+<h2>আমার জন্য সেরা কোনটি?</h2>
+<p class="sub">তথ্য বদলালেই ফলাফল নিজে থেকে বদলে যাবে।</p>
+<div class="two">
+<form class="panel" id="af" onsubmit="return false">
+<label>আপনার নাম<input type="text" id="an" placeholder="ঐচ্ছিক"></label>
+<label>কোন বিষয় চান<select id="as"></select></label>
+<label>মোট টিউশন বাজেট (টাকা)<input type="number" id="ab" value="900000" step="50000" min="0"></label>
+<label>আপনার শহর / পছন্দের শহর<select id="ac"></select></label>
+<label>পছন্দের এলাকা (ঢাকা হলে)<select id="az"></select></label>
+<label>কখন ভর্তি হতে চান<select id="at"><option>Spring (জানুয়ারি)</option><option>Summer (মে)</option><option>Fall (সেপ্টেম্বর)</option></select></label>
+<label>SSC GPA<input type="number" id="g1" value="4.50" min="1" max="5" step="0.01"></label>
+<label>HSC GPA<input type="number" id="g2" value="4.50" min="1" max="5" step="0.01"></label>
+<label>আপনার কাছে বেশি জরুরি<select id="ap"><option value="bal">ভারসাম্য</option><option value="rep">সুনাম ও মান</option><option value="cost">কম খরচ</option><option value="near">বাসার কাছে</option></select></label>
+</form>
+<div id="ar" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="page" id="compare">
+<h2>পাশাপাশি তুলনা</h2>
+<p class="sub">কার্ডের "তুলনা" বাটন চেপে সর্বোচ্চ ৪টি যোগ করুন। সবুজ ঘর = সেই সারিতে সেরা।</p>
+<div class="panel scroll" id="ct"></div>
+<p style="margin-top:12px"><button class="btn" onclick="print()">🖨 প্রিন্ট / PDF</button></p>
+</section>
+
+<section class="page" id="calc">
+<h2>পূর্ণ খরচ ক্যালকুলেটর</h2>
+<p class="sub">টিউশনের সাথে থাকা-খাওয়াসহ ৪ বছরে কত লাগবে। জীবনযাত্রার অঙ্কগুলো অনুমান, নিজের মতো বদলান।</p>
+<div class="two">
+<form class="panel" id="kf" onsubmit="return false">
+<label>ইউনিভার্সিটি<select id="ku"></select></label>
+<label>বিষয়<select id="ks"></select></label>
+<label>ওয়েভার / স্কলারশিপ: <b id="kwv"></b><input type="range" id="kw" min="0" max="100" step="5" value="0"></label>
+<label>বাসা ভাড়া / মাস<input type="number" id="k1" value="6000" min="0"></label>
+<label>খাওয়া / মাস<input type="number" id="k2" value="5000" min="0"></label>
+<label>যাতায়াত / মাস<input type="number" id="k3" value="2500" min="0"></label>
+<label>বই ও অন্যান্য / মাস<input type="number" id="k4" value="1500" min="0"></label>
+<label>কোর্সের মেয়াদ (মাস)<input type="number" id="k5" value="48" min="1"></label>
+</form>
+<div class="panel" id="kr" aria-live="polite"></div>
+</div>
+</section>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<footer><div class="wrap">
+<p>ডিজাইন ও তৈরি: <b>Shakil Ahmed</b> · লোগোগুলো নিজ নিজ বিশ্ববিদ্যালয়ের সম্পত্তি; এটি কোনো বিশ্ববিদ্যালয়ের অফিসিয়াল সাইট নয়।</p>
+<b>তথ্য সম্পর্কে সতর্কতা:</b> তথ্য ২০২৬ সালের ডিসেম্বরে ওয়েব সার্চ থেকে সংগ্রহ করা; এই পেজ লাইভ আপডেট হয় না। 🟢 অফিসিয়াল = বিশ্ববিদ্যালয়ের পেজের অঙ্ক, 🟡 আনুমানিক = তৃতীয় পক্ষের সাইট বা প্রতি-ক্রেডিট থেকে হিসাব। বিষয়ের তালিকা, লোকেশন, ভর্তি সেশন সাধারণ জ্ঞান থেকে দেওয়া, যাচাই করা হয়নি। "আমাদের স্কোর" কোনো সরকারি র‌্যাঙ্কিং নয়, এই গাইডের নিজস্ব অনুমান।
+</div></footer>
+
+<script src="details.js"></script>
+<script>
+const S={cse:'CSE (কম্পিউটার সায়েন্স)',bba:'BBA',eee:'EEE',civil:'সিভিল ইঞ্জিনিয়ারিং',eng:'ইংরেজি',eco:'অর্থনীতি',law:'আইন (LLB)',pharm:'ফার্মেসি',arch:'আর্কিটেকচার',media:'মিডিয়া ও সাংবাদিকতা',tex:'টেক্সটাইল'};
+const T='official',E='estimate';
+// f: {subject:[total, source, perCredit, credits]}
+const U=[
+{id:'nsu',a:'NSU',n:'North South University',c:'ঢাকা',z:'বসুন্ধরা / উত্তর',l:'বসুন্ধরা আ/এ, ঢাকা',s:94,w:'https://www.northsouth.edu',col:'#143a7b',note:'QS Asia 2026: ১৪৯তম (Daily NSU সূত্রে)। ভর্তি ফি ২৫,০০০ + কশন ১০,০০০ আলাদা। BBA ক্রেডিট নিয়ে সূত্রে অমিল আছে।',
+f:{cse:[1166000,T,8000,130],bba:[1056000,T,8000,120]},p:'cse bba eee civil eng eco law pharm arch media'},
+{id:'bracu',a:'BRACU',n:'BRAC University',c:'ঢাকা',z:'বাড্ডা / গুলশান',l:'মেরুল বাড্ডা, ঢাকা',s:93,w:'https://www.bracu.ac.bd',col:'#8a1538',note:'প্রতি ক্রেডিট ৮,২৫০, ভর্তি ফি ৩৩,৯০০। মোট খরচ হিসাব করা অনুমান।',
+f:{cse:[1270000,E,8250,136],bba:[1190000,E,8250,130]},p:'cse bba eee eng eco law pharm arch'},
+{id:'iub',a:'IUB',n:'Independent University, Bangladesh',c:'ঢাকা',z:'বসুন্ধরা / উত্তর',l:'বসুন্ধরা আ/এ, ঢাকা',s:84,w:'https://iub.ac.bd',col:'#5b2a86',note:'Spring 2027 থেকে প্রতি ক্রেডিট ৮,০০০ (LLB ও ফার্মেসি ৮,৫০০)।',
+f:{cse:[1144000,E,8000,143]},p:'cse bba eee eng eco law pharm media'},
+{id:'aiub',a:'AIUB',n:'American International University-Bangladesh',c:'ঢাকা',z:'বসুন্ধরা / উত্তর',l:'কুড়াতলী, কুড়িল, ঢাকা',s:83,w:'https://www.aiub.edu',col:'#00539b',note:'প্রতি ক্রেডিট ফি অফিসিয়াল (Fall 2026-27 থেকে); প্রতি সেমিস্টারে অ্যাক্টিভিটি ফি ১২,৫০০। মোট খরচ ১৪৮ ক্রেডিট ধরে অনুমান।',
+f:{cse:[1385000,E,8500,148],bba:[1310000,E,8000,148],eee:[1235000,E,7500,148]},p:'cse bba eee eng eco law pharm arch media'},
+{id:'ewu',a:'EWU',n:'East West University',c:'ঢাকা',z:'বাড্ডা / গুলশান',l:'আফতাবনগর, ঢাকা',s:85,w:'https://www.ewubd.edu',col:'#0a5c63',note:'গ্র্যান্ড টোটালে ভর্তি, ল্যাব ও অ্যাক্টিভিটি ফি ধরা আছে।',
+f:{cse:[1003400,T,null,140],bba:[917400,T,6500,130]},p:'cse bba eee civil eng eco law pharm'},
+{id:'uiu',a:'UIU',n:'United International University',c:'ঢাকা',z:'বাড্ডা / গুলশান',l:'ইউনাইটেড সিটি, মাদানী এভিনিউ, ঢাকা',s:80,w:'https://www.uiu.ac.bd',col:'#c25100',note:'ট্রাইমেস্টার পদ্ধতি। ফি অফিসিয়াল পেজ থেকে।',
+f:{cse:[1014500,T,6500,141],bba:[910500,T,6500,125],eee:[1008000,T,6500,140],civil:[1082750,T,6500,151.5],eco:[891000,T,6500,122],pharm:[1178000,T,6500,160],eng:[777575,T,5525,123],media:[816250,T,5525,130]},p:'cse bba eee civil eng eco media'},
+{id:'aust',a:'AUST',n:'Ahsanullah University of Science and Technology',c:'ঢাকা',z:'তেজগাঁও / ফার্মগেট',l:'তেজগাঁও, ঢাকা',s:84,w:'https://www.aust.edu',col:'#1d4e2f',note:'ইঞ্জিনিয়ারিংয়ে সুপরিচিত। ফি অফিসিয়াল ভর্তি পেজ থেকে।',
+f:{cse:[917950,T,null,156],eee:[917950,T,null,null],civil:[917950,T,null,null],tex:[917950,T,null,null],arch:[1139050,T,null,null]},p:'cse bba eee civil arch tex'},
+{id:'diu',a:'DIU',n:'Daffodil International University',c:'ঢাকা',z:'সাভার / আশুলিয়া',l:'ড্যাফোডিল স্মার্ট সিটি, বিরুলিয়া, সাভার',s:79,w:'https://daffodilvarsity.edu.bd',col:'#0e7490',note:'অফিসিয়াল পেজের মোট প্রোগ্রাম ফি।',
+f:{cse:[1080800,T,null,154.5],bba:[851550,T,null,130]},p:'cse bba eee civil eng law pharm arch media tex'},
+{id:'ulab',a:'ULAB',n:'University of Liberal Arts Bangladesh',c:'ঢাকা',z:'মোহাম্মদপুর / ধানমন্ডি',l:'মোহাম্মদপুর, ঢাকা',s:74,w:'https://ulab.edu.bd',col:'#a3174f',note:'ওয়েভার: SSC ও HSC তে GPA ৫ (৪র্থ বিষয় ছাড়া) ১০০%; GPA ৫ (উভয়) ৪০%; নারী ১০%; ভাই-বোন ৪০%।',
+f:{cse:[771500,T,5000,140],bba:[851500,T,6000,130],eee:[771500,T,5000,140],eng:[676000,T,4650,130],media:[903500,T,6400,130]},p:'cse bba eee eng media'},
+{id:'uap',a:'UAP',n:'University of Asia Pacific',c:'ঢাকা',z:'তেজগাঁও / ফার্মগেট',l:'ফার্মগেট, গ্রিন রোড, ঢাকা',s:75,w:'https://uap-bd.edu',col:'#334155',note:'মোট খরচে ভর্তি ও অন্যান্য ফি ধরা আছে।',
+f:{cse:[832700,T,null,153],bba:[722700,T,null,130],eee:[832700,T,null,151],civil:[832700,T,null,161],eng:[592700,T,null,123],law:[836700,T,null,144],pharm:[1233200,T,null,162],arch:[1182700,T,null,182]},p:'cse bba eee civil eng law pharm arch'},
+{id:'seu',a:'SEU',n:'Southeast University',c:'ঢাকা',z:'তেজগাঁও / ফার্মগেট',l:'তেজগাঁও, ঢাকা',s:72,w:'https://seu.edu.bd',col:'#6b4f1d',note:'অ্যাক্টিভিটি ও ল্যাব ফিসহ আনুমানিক মোট।',
+f:{cse:[842500,T,5500,141],bba:[725500,T,5350,130]},p:'cse bba eee eng law pharm arch tex'},
+{id:'bubt',a:'BUBT',n:'Bangladesh University of Business and Technology',c:'ঢাকা',z:'মিরপুর',l:'রূপনগর, মিরপুর-২, ঢাকা',s:68,w:'https://bubt.edu.bd',col:'#1e40af',note:'অফিসিয়াল পেজ (Spring 2027)। বিভাগীয় পেজে পুরনো কম অঙ্ক দেখা যায়।',
+f:{cse:[737400,T,3800,154],bba:[671800,T,3950,132]},p:'cse bba eee civil eng eco law tex'},
+{id:'gub',a:'GUB',n:'Green University of Bangladesh',c:'ঢাকা',z:'পূর্বাচল',l:'পূর্বাচল আমেরিকান সিটি, কাঞ্চন, নারায়ণগঞ্জ',s:67,w:'https://green.edu.bd',col:'#15803d',note:'GPA অনুযায়ী মোট খরচ কমে। GPA ১০ (সব A+) হলে CSE প্রায় ১,৯৮,৭৫০।',
+f:{cse:[738750,T,4000,144],bba:[604950,T,3350,132],eee:[594750,T,3000,144],eng:[490250,T,2500,131],law:[756550,T,4500,132],media:[453150,T,2200,132],tex:[573300,T,2550,161]},p:'cse bba eee eng law media tex'},
+{id:'iubat',a:'IUBAT',n:'IUBAT University',c:'ঢাকা',z:'উত্তরা',l:'সেক্টর-১০, উত্তরা, ঢাকা',s:68,w:'https://iubat.edu',col:'#7c2d12',note:'তৃতীয় পক্ষের সূত্রের অঙ্ক।',
+f:{cse:[891560,E,null,null],bba:[837760,E,null,null]},p:'cse bba eee civil eng eco'},
+{id:'iiuc',a:'IIUC',n:'International Islamic University Chittagong',c:'চট্টগ্রাম',z:'',l:'কুমিরা, সীতাকুণ্ড, চট্টগ্রাম',s:70,w:'https://www.iiuc.ac.bd',col:'#065f46',note:'CSE-র অঙ্ক অফিসিয়াল ভর্তি পেজ থেকে। ভাই-বোনের ২৫% টিউশন ওয়েভার।',
+f:{cse:[717725,T,null,null]},p:'cse bba eee eng eco law pharm'},
+{id:'pu',a:'PU',n:'Premier University',c:'চট্টগ্রাম',z:'',l:'চট্টগ্রাম শহর',s:62,w:'https://puc.ac.bd',col:'#4c1d95',note:'নির্ভরযোগ্য মোট ফি পাওয়া যায়নি, ভর্তি অফিসে যোগাযোগ করুন।',f:{},p:'cse bba eee eng eco law arch'},
+{id:'lu',a:'LU',n:'Leading University',c:'সিলেট',z:'',l:'দক্ষিণ সুরমা, সিলেট',s:60,w:'https://www.lus.ac.bd',col:'#9a3412',note:'ফি অফিসিয়াল ফি পেজ থেকে।',
+f:{cse:[549052,T,null,160],bba:[523552,T,null,141],eng:[437052,T,null,140],law:[481244,T,null,141],arch:[740269,T,null,198],civil:[599512,T,null,164],eee:[531052,T,null,160]},p:'cse bba eee civil eng law arch'},
+{id:'vu',a:'VU',n:'Varendra University',c:'রাজশাহী',z:'',l:'রাজশাহী শহর',s:58,w:'https://vu.edu.bd',col:'#0f766e',note:'নির্ভরযোগ্য মোট ফি পাওয়া যায়নি, ভর্তি অফিসে যোগাযোগ করুন।',f:{},p:'cse bba eee eng eco law pharm media'}
+];
+U.forEach(u=>u.p=u.p.split(' '));
+U.find(u=>u.id==='iubat').p.push('eng');
+['eng','pharm'].forEach(p=>U.find(u=>u.id==='uiu').p.push(p));
+const D=window.DETAILS||{};
+// official logo where found, otherwise the site's own icon; initials if both fail
+const icon=u=>'https://www.google.com/s2/favicons?sz=128&domain='+new URL(u.w).hostname;
+const logo=u=>`<span class="logoimg"><img src="${(D[u.id]||{}).logo||icon(u)}" alt="${u.a}" referrerpolicy="no-referrer" onerror="if(this.dataset.f){this.replaceWith('${u.a}')}else{this.dataset.f=1;this.src='${icon(u)}'}"></span>`;
+const table=(head,rows)=>`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const $=id=>document.getElementById(id);
+const tk=n=>n==null?'যোগাযোগ করুন':'৳'+Math.round(n).toLocaleString('en-IN');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let fav=load('vc_fav'),cmp=load('vc_cmp').filter(i=>U.some(u=>u.id===i));
+const get=id=>U.find(u=>u.id===id);
+// fee for a subject; without a subject: cheapest known programme
+const fee=(u,s)=>{if(s)return u.f[s]||null;const a=Object.values(u.f);return a.length?a.reduce((m,x)=>x[0]<m[0]?x:m):null};
+const badge=f=>!f?'<span class="chip warn">⚪ ফি অজানা</span>':f[1]===T?'<span class="chip ok">🟢 অফিসিয়াল</span>':'<span class="chip warn">🟡 আনুমানিক</span>';
+
+function opt(el,list,all){el.innerHTML=(all?`<option value="">${all}</option>`:'')+list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}
+const cities=[...new Set(U.map(u=>u.c))].map(c=>[c,c]);
+opt($('fs'),Object.entries(S),'সব বিষয়');opt($('fc'),cities,'সব শহর');
+opt($('as'),Object.entries(S));opt($('ac'),cities);
+opt($('az'),[...new Set(U.map(u=>u.z).filter(Boolean))].map(z=>[z,z]),'যেকোনো');
+opt($('ku'),U.map(u=>[u.id,u.a+' — '+u.n]));
+$('sU').textContent=U.length;$('sS').textContent=Object.keys(S).length;$('sC').textContent=cities.length;
+
+function renderCards(){
+ const s=$('fs').value,q=$('q').value.toLowerCase(),max=+$('fb').value,all=max>=+$('fb').max;
+ $('fbv').textContent=all?'সীমা নেই':tk(max);
+ const list=U.filter(u=>{const f=fee(u,s);
+  return (!s||u.p.includes(s))&&(!$('fc').value||u.c===$('fc').value)&&(u.n+u.a+u.l+u.z+((window.DETAILS[u.id]||{}).subjects||[]).map(r=>r[0]).join(' ')).toLowerCase().includes(q)
+   &&(all||(f&&f[0]<=max))&&(!$('fv').value||(f&&f[1]===T))&&(!$('ff').value||fav.includes(u.id))});
+ const so=$('so').value,v=(u,d)=>{const f=fee(u,s);return f?f[0]:d};
+ list.sort((a,b)=>so==='low'?v(a,1e9)-v(b,1e9):so==='high'?v(b,-1)-v(a,-1):so==='name'?a.n.localeCompare(b.n):b.s-a.s);
+ $('count').textContent=`${list.length}টি ইউনিভার্সিটি পাওয়া গেছে`;
+ $('cards').innerHTML=list.map(u=>{const f=fee(u,s);return `<article class="uni">
+ <div class="top" style="background:${u.col}">${logo(u)}<h3>${u.n} (${u.a})</h3></div>
+ <div class="body"><div>📍 ${u.l}</div>
+ <div class="fee">${f?(s?'':'<small style="font-size:15px">শুরু </small>')+tk(f[0]):'যোগাযোগ করুন'}</div>
+ ${badge(f)} <span class="chip">স্কোর ${u.s}/100</span><div>${u.p.slice(0,6).map(p=>`<span class="chip">${S[p].split(' (')[0]}</span>`).join('')}${u.p.length>6?`<span class="chip">+${u.p.length-6}</span>`:''}</div></div>
+ <div class="actions"><button class="btn primary" data-d="${u.id}">বিস্তারিত</button>
+ <button class="btn ${cmp.includes(u.id)?'on':''}" data-c="${u.id}">${cmp.includes(u.id)?'✓ তুলনায় আছে':'+ তুলনা'}</button>
+ <button class="btn ${fav.includes(u.id)?'on':''}" data-f="${u.id}" aria-label="শর্টলিস্ট">${fav.includes(u.id)?'❤':'♡'}</button></div></article>`}).join('')
+ ||'<div class="panel">এই ফিল্টারে কিছু পাওয়া যায়নি। বাজেট বাড়ান বা ফিল্টার কমান।</div>';
+}
+
+function details(id){const u=get(id),d=D[id]||{},q=encodeURIComponent(u.n+', '+u.l);
+ const courses=d.courses?d.courses.split(';').map(c=>c.split('|')):null;
+ $('dlg').innerHTML=`<div style="display:flex;gap:12px;align-items:center">${logo(u)}<h2>${u.n} (${u.a})</h2></div>
+ <p>📍 ${u.l} · <a href="${u.w}" target="_blank" rel="noopener">অফিসিয়াল সাইট</a></p><p class="sub">${u.note}</p>
+ ${fitBox(u)}
+ <iframe title="Google Map" loading="lazy" src="https://maps.google.com/maps?q=${q}&output=embed"></iframe>
+ <p><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps-এ খুলুন ↗</a></p>
+ <h4>৪ বছরের মোট খরচ (সারাংশ)</h4>${table(['বিষয়','মোট','উৎস'],Object.entries(u.f).map(([p,f])=>[S[p],tk(f[0]),badge(f)]))}
+ <h4>আলাদা আলাদা ফি</h4>${d.fees?table(['ফি-এর ধরন','পরিমাণ'],d.fees):'<p class="sub">আলাদা ফি-এর তালিকা সংগ্রহ করা যায়নি।</p>'}
+ ${d.table?'<h4>প্রোগ্রামভিত্তিক ফি (টাকা)</h4>'+table(d.table.head,d.table.rows):''}
+ ${d.feeNote?`<p class="sub">${d.feeNote}</p>`:''}
+ <h4>সাবজেক্ট ও ক্রেডিট</h4>${d.subjects?`<p class="sub">${d.subjects.length}টি সাবজেক্ট · ${d.subjectNote}</p>`+table(['সাবজেক্ট','ক্রেডিট','মোট ফি (টাকা)'],d.subjects.map(r=>[r[0],r[1]||'জানা নেই',r[2]||'জানা নেই'])):`<p>${u.p.map(p=>`<span class="chip warn">${S[p]}</span>`).join('')}</p><p class="sub">অফিসিয়াল তালিকা সংগ্রহ করা যায়নি, এটি যাচাইহীন।</p>`}
+ <h4>ক্রেডিট ট্রান্সফার</h4>${d.transfer?`<ul style="padding-left:20px">${d.transfer.lines.map(x=>`<li>${x}</li>`).join('')}</ul><p class="sub">অন্য বিশ্ববিদ্যালয়ে যেতে চাইলে কত ক্রেডিট গৃহীত হবে তা সেই বিশ্ববিদ্যালয় ঠিক করে। <a href="${d.transfer.src}" target="_blank" rel="noopener">সূত্র ↗</a></p>`:'<p class="sub">ট্রান্সফারের নিয়ম সংগ্রহ করা যায়নি, ভর্তি অফিসে জিজ্ঞেস করুন।</p>'}
+ <h4>কোর্স কোড</h4>${courses?`<p class="sub">${d.courseTitle} · ${courses.length}টি কোর্স</p><input type="search" id="cq" placeholder="কোড বা কোর্সের নাম খুঁজুন" aria-label="কোর্স খুঁজুন">${table(['কোড','কোর্স','ক্রেডিট'],courses)}`
+  :`<p class="sub">কোর্স কোড সংগ্রহ করা যায়নি।${d.curriculumLink?` <a href="${d.curriculumLink}" target="_blank" rel="noopener">অফিসিয়াল কারিকুলাম PDF ↗</a>`:''}</p>`}
+ ${d.sources?'<h4>সূত্র</h4>'+d.sources.map(s=>`<div><a href="${s}" target="_blank" rel="noopener">${new URL(s).hostname+new URL(s).pathname}</a></div>`).join(''):''}
+ <p style="margin-top:14px"><button class="btn primary" onclick="dlg.close()">বন্ধ করুন</button></p>`;
+ const c=$('cq');if(c)c.oninput=()=>[...c.nextElementSibling.querySelectorAll('tr')].slice(1).forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(c.value.toLowerCase()));
+ $('dlg').showModal();$('dlg').scrollTop=0;}
+
+function renderCompare(){
+ $('cmpN').textContent=cmp.length;
+ if(!cmp.length){$('ct').innerHTML='এখনো কিছু যোগ করা হয়নি। "ইউনিভার্সিটি" ট্যাব থেকে যোগ করুন।';return}
+ const L=cmp.map(get);
+ const row=(t,vals,show,dir)=>{const n=vals.filter(x=>x!=null),b=dir&&n.length>1?Math[dir](...n):null;
+  return `<tr><th>${t}</th>${vals.map(x=>`<td class="${b!=null&&x===b?'best':''}">${show(x)}</td>`).join('')}</tr>`};
+ $('ct').innerHTML=`<table><tr><th></th>${L.map(u=>`<td><b>${u.a}</b><br><button class="btn" data-c="${u.id}">সরান</button></td>`).join('')}</tr>
+ ${row('লোকেশন',L.map(u=>u.l),x=>x)}
+ ${row('আমাদের স্কোর',L.map(u=>u.s),x=>x+'/100','max')}
+ ${row('বিষয় সংখ্যা',L.map(u=>u.p.length),x=>x,'max')}
+ ${Object.keys(S).filter(s=>L.some(u=>u.p.includes(s))).map(s=>row(S[s],L.map(u=>u.f[s]?u.f[s][0]:u.p.includes(s)?null:undefined),x=>x===undefined?'—':x===null?'আছে, ফি অজানা':tk(x),null)
+   .replace('<tr>','<tr>')).join('')}
+ ${row('সর্বনিম্ন প্রোগ্রাম ফি',L.map(u=>{const f=fee(u);return f?f[0]:null}),tk,'min')}</table>`;
+}
+
+// the one scoring rule, used by the recommendation list and the detail view
+function match(u,s,b){
+ const c=$('ac').value,z=$('az').value,p=$('ap').value,g1=+$('g1').value,g2=+$('g2').value;
+ const W={bal:[35,40,25],rep:[65,20,15],cost:[20,65,15],near:[25,20,55]}[p];
+ const f=u.f[s]||null,why=[],rep=(u.s-50)/50;
+ let cost=.25,near=0;
+ if(f){const d=b-f[0];cost=d>=0?.7+.3*Math.min(1,d/(b||1)*2):Math.max(0,.6+d/(b||1)*2);
+  why.push(d>=0?`✅ বাজেটের মধ্যে, ${tk(d)} বাঁচবে`:`⚠️ বাজেটের চেয়ে ${tk(-d)} বেশি`)}
+ else why.push('⚪ এই বিষয়ের ফি জানা নেই');
+ if(u.c===c){near=!z||c!=='ঢাকা'?1:u.z===z?1:.55;why.push(c==='ঢাকা'&&z&&u.z===z?'✅ আপনার পছন্দের এলাকায়':`✅ ${c} শহরে`)}
+ else why.push(`⚠️ ${u.c} শহরে, থাকার খরচ যোগ হতে পারে`);
+ if(u.s>=80)why.push('⭐ সুনাম ও মানে এগিয়ে');
+ if(f&&f[1]===E)why.push('🟡 ফি আনুমানিক');
+ if(u.id==='ulab'&&g1===5&&g2===5)why.push('🎓 GPA ৫ ওয়েভার (৪০% বা ১০০%) যাচাই করুন');
+ if(u.id==='gub'&&g1+g2>=8)why.push('🎓 GPA ভিত্তিক ওয়েভার প্রযোজ্য হতে পারে');
+ return{u,f,why,score:Math.round(rep*W[0]+cost*W[1]+near*W[2])};
+}
+// uses the list filters when they are set, otherwise the "best for me" answers
+function fitBox(u){
+ const inList=$('explore').classList.contains('on'),s=(inList&&$('fs').value)||$('as').value,
+  b=inList&&+$('fb').value<+$('fb').max?+$('fb').value:+$('ab').value||0;
+ const head=`<h4>আপনার জন্য কতটা ভালো?</h4><p class="sub">${S[s]} · বাজেট ${tk(b)} · ${$('ac').value}</p>`;
+ if(!u.p.includes(s))return `<div class="panel">${head}<p>⚠️ আমাদের তালিকায় এই বিষয় এখানে নেই।</p></div>`;
+ const r=match(u,s,b),all=U.filter(x=>x.p.includes(s)).map(x=>match(x,s,b)).sort((x,y)=>y.score-x.score),
+  pos=all.findIndex(x=>x.u.id===u.id)+1;
+ const verdict=r.f&&r.f[0]>b?'বাজেটের বাইরে':!r.f?'ফি না জেনে বলা কঠিন':r.score>=70?'খুব ভালো পছন্দ':r.score>=55?'ভালো পছন্দ':'মোটামুটি';
+ return `<div class="panel">${head}<div class="total">${r.score}%</div><div class="bar"><i style="width:${r.score}%"></i></div>
+ <p><b>${verdict}</b> · ${all.length}টির মধ্যে অবস্থান #${pos}</p>${r.why.map(w=>`<span class="chip">${w}</span>`).join('')}
+ <p class="sub">"আমার জন্য সেরা" ট্যাবে তথ্য বদলালে এই হিসাবও বদলাবে।</p></div>`;
+}
+
+function advise(){
+ const s=$('as').value,b=+$('ab').value||0,g1=+$('g1').value,g2=+$('g2').value;
+ const R=U.filter(u=>u.p.includes(s)).map(u=>match(u,s,b)).sort((a,x)=>x.score-a.score).slice(0,5);
+ const nm=$('an').value.trim().replace(/[<>&]/g,''),top=R[0];
+ const low=g1+g2<6?'<p class="chip warn">আপনার GPA অনেক প্রোগ্রামের ন্যূনতম যোগ্যতার নিচে হতে পারে, ভর্তি যোগ্যতা আগে যাচাই করুন।</p>':'';
+ $('ar').innerHTML=!top?'<div class="panel">কোনো ফলাফল নেই।</div>':`<div class="panel" style="margin-bottom:12px;background:var(--soft)">
+ <b>${nm?nm+', ':''}${S[s]} পড়তে আপনার জন্য সবচেয়ে মানানসই: ${top.u.n}</b><br>ম্যাচ ${top.score}%। ভর্তি সেশন: ${$('at').value}, সঠিক ডেডলাইন অফিসিয়াল সাইটে দেখুন।${low}</div>
+ ${R.map((r,i)=>`<div class="panel result"><span class="rank">#${i+1}</span><div style="flex:1"><b>${r.u.n}</b> · ${tk(r.f?r.f[0]:null)}
+ <div class="bar"><i style="width:${r.score}%"></i></div>${r.why.map(w=>`<span class="chip">${w}</span>`).join('')}<div style="margin-top:8px">
+ <button class="btn" data-d="${r.u.id}">বিস্তারিত</button> <button class="btn ${cmp.includes(r.u.id)?'on':''}" data-c="${r.u.id}">${cmp.includes(r.u.id)?'✓ তুলনায়':'+ তুলনা'}</button></div></div></div>`).join('')}`;
+}
+
+function calcSubjects(){const u=get($('ku').value);opt($('ks'),u.p.map(p=>[p,S[p]]));calc()}
+function calc(){
+ const u=get($('ku').value),f=u.f[$('ks').value],w=+$('kw').value,m=Math.max(0,+$('k5').value||0);
+ const live=['k1','k2','k3','k4'].reduce((a,i)=>a+Math.max(0,+$(i).value||0),0)*m;
+ $('kwv').textContent=w+'%';
+ if(!f){$('kr').innerHTML=`<p>${u.a}-তে এই বিষয়ের নির্ভরযোগ্য ফি পাওয়া যায়নি।</p><p>থাকা-খাওয়াসহ অন্যান্য: <b>${tk(live)}</b></p><p><a href="${u.w}" target="_blank" rel="noopener">অফিসিয়াল সাইটে দেখুন</a></p>`;return}
+ const tu=f[0]*(1-w/100),t=tu+live;
+ $('kr').innerHTML=`<div>৪ বছরে আনুমানিক মোট</div><div class="total">${tk(t)}</div>${badge(f)}
+ <table style="min-width:0"><tr><th>টিউশন ও ফি</th><td>${tk(f[0])}</td></tr><tr><th>ওয়েভার সাশ্রয়</th><td>− ${tk(f[0]-tu)}</td></tr>
+ <tr><th>থাকা, খাওয়া ও অন্যান্য</th><td>${tk(live)}</td></tr><tr><th>গড়ে প্রতি মাসে</th><td><b>${tk(m?t/m:0)}</b></td></tr></table>
+ <p class="sub">ওয়েভার সাধারণত শুধু টিউশন অংশে প্রযোজ্য, তাই আসল সাশ্রয় কিছুটা কম হতে পারে।</p>`;
+}
+
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ document.querySelectorAll('section.page').forEach(x=>x.classList.toggle('on',x.id===t))}
+function refresh(){renderCards();renderCompare();advise()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t)tab(d.t);
+ if(d.go){tab(d.go);$('main').scrollIntoView()}
+ if(d.d)details(d.d);
+ if(d.c){if(cmp.includes(d.c))cmp=cmp.filter(i=>i!==d.c);else if(cmp.length<4)cmp.push(d.c);else alert('সর্বোচ্চ ৪টি তুলনা করা যাবে');save('vc_cmp',cmp);refresh()}
+ if(d.f){fav=fav.includes(d.f)?fav.filter(i=>i!==d.f):[...fav,d.f];save('vc_fav',fav);renderCards()}
+ if(b.id==='theme'){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'':'dark'}
+});
+['q','fs','fc','fv','so','fb','ff'].forEach(i=>$(i).addEventListener('input',renderCards));
+$('af').addEventListener('input',advise);
+$('ku').addEventListener('change',calcSubjects);
+$('kf').addEventListener('input',e=>{if(e.target.id!=='ku')calc()});
+refresh();calcSubjects();
+</script>
+<script>window.logoHtml=logo;</script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+<script src="en.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
